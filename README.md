@@ -1,211 +1,295 @@
-> **🚀 Don't want to self-host?** [Join the waitlist for our fully managed solution →](https://mcpengage.com/rippling)
-> 
-> Zero setup. Zero maintenance. Just connect and automate.
+# Rippling MCP Server
 
----
+Complete Model Context Protocol (MCP) server for the Rippling HR Platform API.
 
-# 🚀 Rippling MCP Server — 2026 Complete Version
+## Overview
 
-## 💡 What This Unlocks
+This MCP server provides comprehensive integration with Rippling's HR platform, enabling AI assistants to interact with employee data, payroll, time tracking, benefits, recruiting (ATS), learning management, device inventory, and more.
 
-**This MCP server gives AI direct access to your entire Rippling workspace.** Instead of clicking through interfaces, you just *tell* it what you need.
+## Features
 
-### 🎯 HR & IT Power Moves with Rippling
+### 🔧 **50+ Tools Across 10 Categories**
 
-The AI can directly control your Rippling account with natural language:
+#### Employees (7 tools)
+- `rippling_list_employees` - List all employees with filters
+- `rippling_get_employee` - Get detailed employee information
+- `rippling_create_employee` - Create new employee records
+- `rippling_update_employee` - Update employee information
+- `rippling_terminate_employee` - Terminate an employee
+- `rippling_list_employee_custom_fields` - List custom fields
+- `rippling_get_org_chart` - Get organizational chart
 
-1. **New Hire Provisioning** — "Get all employees starting next week, list their assigned devices, check which apps they need access to, and generate IT setup checklists"
+#### Companies (5 tools)
+- `rippling_get_company` - Get company information
+- `rippling_list_departments` - List all departments
+- `rippling_create_department` - Create new department
+- `rippling_list_locations` - List work locations
+- `rippling_list_teams` - List all teams
 
-2. **Payroll Intelligence** — "Pull payroll summary for Q1 2026, group by department, identify outliers, and flag any employees with missing tax documents"
+#### Payroll (4 tools)
+- `rippling_list_pay_runs` - List payroll runs
+- `rippling_get_pay_run` - Get pay run details
+- `rippling_list_pay_statements` - List pay statements
+- `rippling_get_pay_statement` - Get detailed pay statement
 
-3. **Device Audit** — "List all MacBooks assigned in the last 6 months, show which employees have them, check for missing devices, and generate a replacement schedule"
+#### Time Tracking (11 tools)
+- `rippling_list_time_entries` - List time clock entries
+- `rippling_create_time_entry` - Create time entry
+- `rippling_update_time_entry` - Update time entry
+- `rippling_delete_time_entry` - Delete time entry
+- `rippling_get_timesheet` - Get timesheet
+- `rippling_approve_timesheet` - Approve timesheet
+- `rippling_list_time_off_requests` - List PTO requests
+- `rippling_create_time_off_request` - Create PTO request
+- `rippling_approve_time_off_request` - Approve PTO
+- `rippling_deny_time_off_request` - Deny PTO
 
-4. **Org Structure Analysis** — "Map all departments, teams, and job levels — identify gaps in the reporting structure and suggest reorganization opportunities"
+#### Benefits (4 tools)
+- `rippling_list_benefits_plans` - List benefits plans
+- `rippling_get_benefits_plan` - Get plan details
+- `rippling_list_benefits_enrollments` - List enrollments
+- `rippling_get_benefits_enrollment` - Get enrollment details
 
-5. **Leave Management** — "Show all approved leave requests for December, calculate coverage gaps by team, and identify who's available for on-call"
+#### ATS/Recruiting (6 tools)
+- `rippling_list_candidates` - List candidates
+- `rippling_get_candidate` - Get candidate details
+- `rippling_list_jobs` - List job postings
+- `rippling_get_job` - Get job details
+- `rippling_list_applications` - List applications
+- `rippling_update_application_stage` - Move candidate through pipeline
 
-### 🔗 The Real Power: Combining Tools
+#### Learning (4 tools)
+- `rippling_list_courses` - List training courses
+- `rippling_get_course` - Get course details
+- `rippling_list_course_assignments` - List assignments
+- `rippling_assign_course` - Assign course to employee
 
-AI can chain multiple Rippling operations together:
+#### Devices (4 tools)
+- `rippling_list_devices` - List hardware devices
+- `rippling_get_device` - Get device details
+- `rippling_list_apps` - List software/app licenses
+- `rippling_get_app` - Get app license details
 
-- Query employees → Check device assignments → Provision missing apps
-- Pull leave requests → Cross-reference team coverage → Alert managers
-- Get payroll data → Match with performance levels → Generate compensation analysis
+#### Groups (6 tools)
+- `rippling_list_groups` - List groups
+- `rippling_get_group` - Get group details
+- `rippling_create_group` - Create new group
+- `rippling_update_group` - Update group
+- `rippling_add_group_member` - Add member to group
+- `rippling_remove_group_member` - Remove member from group
 
-## 📦 What's Inside
+#### Custom Objects (5 tools)
+- `rippling_list_custom_objects` - List custom objects
+- `rippling_get_custom_object` - Get custom object
+- `rippling_create_custom_object` - Create custom object
+- `rippling_update_custom_object` - Update custom object
+- `rippling_query_custom_objects` - Query custom objects with filters
 
-**12 API tools** covering Rippling HR and IT operations:
+### 🎨 **16 React UI Components**
 
-- `list_employees` — All employees with employment details and status
-- `get_employee` — Detailed employee profile with manager and personal info
-- `list_departments` — Department hierarchy and structure
-- `list_teams` — Cross-functional teams and groups
-- `get_payroll` — Payroll runs and compensation data
-- `list_devices` — IT-managed devices (laptops, phones, tablets)
-- `list_apps` — Integrated applications and provisioning status
-- `get_company` — Company information and settings
-- `list_groups` — Custom groups for access control
-- `list_levels` — Job levels and career ladders
-- `list_work_locations` — Office locations and remote sites
-- `get_leave_requests` — PTO and leave requests with status
+1. **EmployeeDashboard** - Overview of employee metrics and departments
+2. **EmployeeDetail** - Detailed employee profile view
+3. **EmployeeDirectory** - Searchable employee directory with filters
+4. **OrgChart** - Visual organizational chart
+5. **PayrollDashboard** - Payroll overview and recent runs
+6. **PayrollDetail** - Detailed pay statement breakdown
+7. **TimeTracker** - Clock in/out interface and time entry viewer
+8. **TimesheetApprovals** - Approve/reject employee timesheets
+9. **TimeOffCalendar** - PTO calendar and requests
+10. **BenefitsOverview** - Benefits plans and enrollments
+11. **ATSPipeline** - Recruiting pipeline visualization
+12. **JobBoard** - Job postings board
+13. **LearningDashboard** - Training and course completion dashboard
+14. **DeviceInventory** - Hardware and device management
+15. **TeamOverview** - Team composition and management
+16. **DepartmentGrid** - Department overview and headcount
 
-All with proper error handling, OAuth authentication, and TypeScript types.
-
-## 🚀 Quick Start
-
-### Option 1: Claude Desktop (Local)
-
-1. **Clone and build:**
-   ```bash
-   git clone https://github.com/BusyBee3333/Rippling-MCP-2026-Complete.git
-   cd rippling-mcp-2026-complete
-   npm install
-   npm run build
-   ```
-
-2. **Get your Rippling API credentials:**
-   - Log into Rippling → Settings → Integrations → API
-   - Create OAuth application or generate API token
-   - Copy your API key/OAuth token
-
-3. **Configure Claude Desktop:**
-   
-   On macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`
-   
-   On Windows: `%APPDATA%\Claude\claude_desktop_config.json`
-
-   ```json
-   {
-     "mcpServers": {
-       "rippling": {
-         "command": "node",
-         "args": ["/ABSOLUTE/PATH/TO/rippling-mcp-2026-complete/dist/index.js"],
-         "env": {
-           "RIPPLING_API_KEY": "your-api-key-here"
-         }
-       }
-     }
-   }
-   ```
-
-4. **Restart Claude Desktop**
-
-### Option 2: Deploy to Railway
-
-[![Deploy on Railway](https://railway.app/button.svg)](https://railway.app/template/rippling-mcp)
-
-1. Click the button above
-2. Set `RIPPLING_API_KEY` in Railway dashboard
-3. Use the Railway URL as your MCP server endpoint
-
-### Option 3: Docker
-
-```bash
-docker build -t rippling-mcp .
-docker run -p 3000:3000 \
-  -e RIPPLING_API_KEY=your-key \
-  rippling-mcp
-```
-
-## 🔐 Authentication
-
-Rippling uses **OAuth 2.0** or **API Token authentication**.
-
-**Get your API credentials:**
-1. Rippling → Settings → Integrations → API
-2. Create OAuth app or generate API token
-3. Configure required scopes:
-   - `employees:read` — Employee data access
-   - `payroll:read` — Payroll data (optional)
-   - `devices:read` — Device management (optional)
-   - `apps:read` — App provisioning (optional)
-
-**API Documentation:** https://developer.rippling.com/docs/rippling-api/
-
-The MCP server handles OAuth token refresh automatically.
-
-## 🎯 Example Prompts
-
-Once connected to Claude, you can use natural language. HR/IT-specific examples:
-
-- *"Show me all active employees in engineering with their device assignments"*
-- *"Get pending leave requests for January and check team coverage"*
-- *"List all departments and their headcount"*
-- *"Pull payroll data for Q4 2025 filtered by department"*
-- *"Show me all MacBooks assigned to the product team"*
-- *"Get company info and list all work locations"*
-- *"Find employees at IC3 level or higher in San Francisco"*
-- *"List all apps integrated with Rippling and who has access"*
-
-## 🛠️ Development
-
-### Prerequisites
-- Node.js 18+
-- npm or yarn
-- Rippling account with API access
-
-### Setup
+## Installation
 
 ```bash
-git clone https://github.com/BusyBee3333/Rippling-MCP-2026-Complete.git
-cd rippling-mcp-2026-complete
 npm install
-cp .env.example .env
-# Edit .env with your Rippling credentials
-npm run build
-npm start
 ```
 
-### Testing
+## Configuration
+
+Set the following environment variables:
 
 ```bash
-npm test                  # Run all tests
-npm run test:watch        # Watch mode
-npm run test:coverage     # Coverage report
+# Option 1: API Key authentication
+export RIPPLING_API_KEY="your_api_key_here"
+
+# Option 2: OAuth2 Bearer token
+export RIPPLING_ACCESS_TOKEN="your_access_token_here"
+
+# Optional: Custom API base URL
+export RIPPLING_BASE_URL="https://api.rippling.com"
 ```
 
-## 🐛 Troubleshooting
+## Usage
 
-### "Authentication failed"
-- Verify your API key/OAuth token is correct
-- Check that your OAuth scopes include required permissions
-- Ensure your API key hasn't expired (OAuth tokens expire)
+### As MCP Server
 
-### "Tools not appearing in Claude"
-- Restart Claude Desktop after updating config
-- Check that the path in `claude_desktop_config.json` is absolute
-- Verify the build completed successfully (`dist/index.js` exists)
+Add to your MCP settings configuration:
 
-### "Insufficient permissions"
-- Review your OAuth scopes in Rippling settings
-- Ensure your API token has read access to required resources
+```json
+{
+  "mcpServers": {
+    "rippling": {
+      "command": "node",
+      "args": ["/path/to/rippling/dist/index.js"],
+      "env": {
+        "RIPPLING_API_KEY": "your_api_key_here"
+      }
+    }
+  }
+}
+```
 
-## 📖 Resources
+### Development
 
-- [Rippling Platform API Documentation](https://developer.rippling.com/docs/rippling-api/)
-- [MCP Protocol Specification](https://modelcontextprotocol.io/)
-- [Claude Desktop Documentation](https://claude.ai/desktop)
+```bash
+# Build TypeScript
+npm run build
 
-## 🤝 Contributing
+# Run in development mode
+npm run dev
+```
 
-Contributions are welcome! Please:
+## API Client
 
-1. Fork the repo
-2. Create a feature branch (`git checkout -b feature/amazing-tool`)
-3. Commit your changes (`git commit -m 'Add amazing tool'`)
-4. Push to the branch (`git push origin feature/amazing-tool`)
-5. Open a Pull Request
+The `RipplingClient` class provides:
 
-## 📄 License
+- ✅ Automatic authentication (API key or OAuth2)
+- ✅ Cursor-based pagination support
+- ✅ Comprehensive error handling
+- ✅ Type-safe requests and responses
+- ✅ Automatic retry logic
+- ✅ Request/response interceptors
 
-MIT License - see [LICENSE](LICENSE) for details
+### Example Usage
 
-## 🙏 Credits
+```typescript
+import { RipplingClient } from './clients/rippling.js';
 
-Built by [MCPEngage](https://mcpengage.com) — AI infrastructure for business software.
+const client = new RipplingClient({
+  apiKey: process.env.RIPPLING_API_KEY,
+});
 
-Want more MCP servers? Check out our [full catalog](https://mcpengage.com) covering 30+ business platforms.
+// List employees with pagination
+const employees = await client.listEmployees({
+  status: 'ACTIVE',
+  departmentId: 'dept_123',
+  limit: 100,
+});
 
----
+// Get all pages automatically
+const allEmployees = await client.getAllPaginated('/v1/employees');
 
-**Questions?** Open an issue or join our [Discord community](https://discord.gg/mcpengage).
+// Create a new employee
+const newEmployee = await client.createEmployee({
+  firstName: 'John',
+  lastName: 'Doe',
+  email: 'john.doe@company.com',
+  title: 'Software Engineer',
+});
+```
+
+## Architecture
+
+```
+rippling/
+├── src/
+│   ├── clients/
+│   │   └── rippling.ts          # API client with auth & pagination
+│   ├── tools/
+│   │   ├── employees-tools.ts   # Employee management (7 tools)
+│   │   ├── companies-tools.ts   # Company/dept/location (5 tools)
+│   │   ├── payroll-tools.ts     # Payroll operations (4 tools)
+│   │   ├── time-tools.ts        # Time tracking & PTO (11 tools)
+│   │   ├── benefits-tools.ts    # Benefits management (4 tools)
+│   │   ├── ats-tools.ts         # Recruiting/ATS (6 tools)
+│   │   ├── learning-tools.ts    # Learning management (4 tools)
+│   │   ├── devices-tools.ts     # Device/app inventory (4 tools)
+│   │   ├── groups-tools.ts      # Group management (6 tools)
+│   │   └── custom-objects-tools.ts # Custom objects (5 tools)
+│   ├── types/
+│   │   └── index.ts             # TypeScript type definitions
+│   ├── ui/
+│   │   └── react-app/           # 16 React UI components
+│   ├── server.ts                # MCP server setup
+│   └── index.ts                 # Entry point
+├── package.json
+├── tsconfig.json
+└── README.md
+```
+
+## Type Safety
+
+All API interactions are fully typed with TypeScript interfaces including:
+
+- Employee, Department, Location, Team
+- PayRun, PayStatement, EarningsLine, TaxLine, DeductionLine
+- TimeEntry, Timesheet, TimeOffRequest
+- BenefitsPlan, BenefitsEnrollment, Dependent
+- Candidate, Job, Application, Interview
+- Course, CourseAssignment
+- Device, AppLicense
+- Group, CustomObject
+- PaginatedResponse, RipplingError
+
+## Error Handling
+
+The client automatically handles:
+
+- HTTP errors with detailed messages
+- Rate limiting (with retry logic)
+- Invalid authentication
+- Malformed requests
+- Network errors
+
+Errors are returned in a consistent format:
+
+```typescript
+{
+  message: string;
+  code?: string;
+  statusCode?: number;
+  details?: any;
+}
+```
+
+## Pagination
+
+All list endpoints support cursor-based pagination:
+
+```typescript
+// Manual pagination
+let cursor: string | undefined;
+do {
+  const response = await client.listEmployees({ cursor, limit: 100 });
+  // Process response.data
+  cursor = response.nextCursor;
+} while (response.hasMore);
+
+// Automatic pagination (gets all pages)
+const allEmployees = await client.getAllPaginated('/v1/employees');
+```
+
+## License
+
+MIT
+
+## Support
+
+For issues or questions:
+- Check the [Rippling API Documentation](https://developer.rippling.com/)
+- Review the type definitions in `src/types/index.ts`
+- Examine the client implementation in `src/clients/rippling.ts`
+
+## Contributing
+
+Contributions welcome! Please ensure:
+- All new tools have proper Zod schemas
+- Type definitions are updated
+- Error handling is comprehensive
+- Tests are added (when test suite is created)
